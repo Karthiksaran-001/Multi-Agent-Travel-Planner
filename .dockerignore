@@ -1,7 +1,17 @@
 # Environments
 .venv
+.venv-py312-backup
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Secrets - must never be baked into the image; pass at runtime instead
+.env
+
+# Version control / editor
+.git
+.gitignore
+__pycache__/
+*.pyc

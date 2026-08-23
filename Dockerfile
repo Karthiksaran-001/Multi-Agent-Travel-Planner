@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 WORKDIR /app
 
@@ -10,6 +10,11 @@ RUN apt-get update && apt-get install -y \
     git \
     curl \
     && rm -rf /var/lib/apt/lists/*
+
+# uv/uvx -- required to run the aviationstack MCP server (mcp_client.py) as
+# a stdio subprocess. Copied from the official uv image rather than piping
+# the install script through curl|sh, for a reproducible, pinned build.
+COPY --from=ghcr.io/astral-sh/uv:0.9.17 /uv /uvx /usr/local/bin/
 
 COPY requirements.txt .
 

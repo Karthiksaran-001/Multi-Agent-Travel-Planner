@@ -54,9 +54,9 @@
             </h1>
 
             <p>
-                Describe your dream trip in plain language. A flight agent, a hotel agent, an
-                itinerary agent and a final-report agent work in sequence to hand you a
-                complete, ready-to-book plan.
+                Describe your dream trip in plain language. A flight agent, a hotel agent, a
+                weather agent, an itinerary agent and a final-report agent work in sequence to
+                hand you a complete, ready-to-book plan.
             </p>
 
             <div class="hero-cta">
@@ -70,7 +70,7 @@
 
         <section class="how-it-works" id="how-it-works">
             <div class="section-heading">
-                <h2>One request, four specialized agents</h2>
+                <h2>One request, five specialized agents</h2>
                 <p>Each step below is a real node in the underlying LangGraph pipeline — not a simulation.</p>
             </div>
 
@@ -78,7 +78,7 @@
                 <div class="pipeline-step">
                     <div class="step-icon flight">✈️</div>
                     <h3>Flight Agent</h3>
-                    <p>Searches live flight data for your route and dates.</p>
+                    <p>Looks up airports and airlines for your route via AviationStack.</p>
                 </div>
                 <div class="pipeline-arrow">
                     <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M1 8h24M20 1l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -92,9 +92,17 @@
                     <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M1 8h24M20 1l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <div class="pipeline-step">
+                    <div class="step-icon weather">🌤️</div>
+                    <h3>Weather Agent</h3>
+                    <p>Pulls current conditions and a forecast for your destination.</p>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M1 8h24M20 1l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="pipeline-step">
                     <div class="step-icon itinerary">🗺️</div>
                     <h3>Itinerary Agent</h3>
-                    <p>Builds a day-by-day plan from the flight and hotel results.</p>
+                    <p>Builds a day-by-day plan from the flight, hotel and weather results.</p>
                 </div>
                 <div class="pipeline-arrow">
                     <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M1 8h24M20 1l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -143,13 +151,13 @@
             </div>
 
             <div class="quick-prompts">
-                <button onclick="setPrompt('Plan a complete 7 days Japan trip from Bangladesh including flights, hotels and sightseeing under 2 lakhs.')">
+                <button onclick="setPrompt('Plan a complete 7 days Japan trip from India including flights, hotels and sightseeing under 2 lakhs.')">
                     🗾 Japan Trip
                 </button>
-                <button onclick="setPrompt('Plan a 5 days Dubai trip from Dhaka with flights, hotels and sightseeing.')">
+                <button onclick="setPrompt('Plan a 5 days Dubai trip from Chennai with flights, hotels and sightseeing.')">
                     🏙️ Dubai Trip
                 </button>
-                <button onclick="setPrompt('Plan a 7 days Thailand trip from Bangladesh with budget hotels and sightseeing.')">
+                <button onclick="setPrompt('Plan a 7 days Thailand trip from Bangalore with budget hotels and sightseeing.')">
                     🏝️ Thailand Trip
                 </button>
                 <button onclick="setPrompt('Give me all country flight info.')">
@@ -163,6 +171,7 @@
             <div class="loading-pipeline">
                 <div class="loading-step" data-step="flight"><span class="dot"></span> Searching flights…</div>
                 <div class="loading-step" data-step="hotel"><span class="dot"></span> Finding hotels…</div>
+                <div class="loading-step" data-step="weather"><span class="dot"></span> Checking weather…</div>
                 <div class="loading-step" data-step="itinerary"><span class="dot"></span> Building itinerary…</div>
                 <div class="loading-step" data-step="final"><span class="dot"></span> Writing final report…</div>
             </div>
@@ -189,6 +198,7 @@
                 <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
                 <button class="tab-btn" data-tab="flights" onclick="switchTab('flights')">✈️ Flights</button>
                 <button class="tab-btn" data-tab="hotels" onclick="switchTab('hotels')">🏨 Hotels</button>
+                <button class="tab-btn" data-tab="weather" onclick="switchTab('weather')">🌤️ Weather</button>
                 <button class="tab-btn" data-tab="itinerary" onclick="switchTab('itinerary')">🗺️ Itinerary</button>
             </div>
 
@@ -203,6 +213,9 @@
                 </div>
                 <div class="tab-panel" id="panel-hotels">
                     <div id="hotelBox" class="result-box"></div>
+                </div>
+                <div class="tab-panel" id="panel-weather">
+                    <div id="weatherBox" class="result-box"></div>
                 </div>
                 <div class="tab-panel" id="panel-itinerary">
                     <div id="itineraryBox" class="result-box"></div>
@@ -221,7 +234,7 @@
                 <span class="brand-mark">🧭</span> Voyagent
             </div>
             <div class="footer-stack">
-                <span>FastAPI</span>·<span>LangGraph</span>·<span>Groq</span>·<span>Neon PostgreSQL</span>·<span>Tavily</span>·<span>AviationStack</span>
+                <span>FastAPI</span>·<span>LangGraph</span>·<span>Groq</span>·<span>Neon PostgreSQL</span>·<span>Tavily</span>·<span>AviationStack</span>·<span>OpenWeather</span>·<span>MCP</span>
             </div>
         </div>
     </footer>

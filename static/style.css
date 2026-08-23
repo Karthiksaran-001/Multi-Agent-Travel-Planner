@@ -356,6 +356,7 @@ body {
 
 .step-icon.flight { background: rgba(99, 102, 241, 0.16); }
 .step-icon.hotel { background: rgba(245, 158, 11, 0.16); }
+.step-icon.weather { background: rgba(56, 189, 248, 0.16); }
 .step-icon.itinerary { background: rgba(20, 184, 166, 0.16); }
 .step-icon.final { background: rgba(251, 113, 133, 0.16); }
 

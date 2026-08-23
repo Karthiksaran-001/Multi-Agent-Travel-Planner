@@ -2,7 +2,7 @@ let currentThreadId = localStorage.getItem("voyagent_thread_id") || null;
 let latestAnswerMarkdown = "";
 let loadingTimer = null;
 
-const LOADING_STEPS = ["flight", "hotel", "itinerary", "final"];
+const LOADING_STEPS = ["flight", "hotel", "weather", "itinerary", "final"];
 
 function setPrompt(text) {
     const input = document.getElementById("userInput");
@@ -147,6 +147,7 @@ function showResult(data) {
     renderMarkdownInto("resultBox", data.answer, "No overview generated.");
     renderMarkdownInto("flightBox", data.flight_results, "No flight results were returned for this request.");
     renderMarkdownInto("hotelBox", data.hotel_results, "No hotel results were returned for this request.");
+    renderMarkdownInto("weatherBox", data.weather_results, "No weather data was returned for this request.");
     renderMarkdownInto("itineraryBox", data.itinerary, "No itinerary was generated for this request.");
 
     threadInfo.textContent = `Thread: ${data.thread_id}`;
